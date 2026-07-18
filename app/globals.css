@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abisal: #07131f;
+  --color-marea: #0e2a45;
+  --color-espuma: #f2f7fa;
+  --color-agua: #4fc3e8;
+  --color-destello: #bfe9f7;
+  --color-cera: #c9a15a;
+  --color-pizarra: #3a5166;
+  --color-bruma: #5e7488;
+  --color-niebla: #a9c1d4;
+  --color-linea: #dce7ef;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-agua);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Barrido de brillo del auto: puro CSS transform sobre un rect SVG clippeado */
+.sheen-band {
+  animation: sheen-sweep 6.5s ease-in-out infinite;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-180px);
+  }
+  45% {
+    transform: translateX(780px);
+  }
+  100% {
+    transform: translateX(780px);
+  }
+}
+
+/* Micro-barrido en el CTA principal al hover */
+.cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 58%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.cta-sheen:hover::after {
+  transform: translateX(130%);
+  transition: transform 0.65s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sheen-band {
+    animation: none;
+    transform: translateX(300px);
+    opacity: 0.45;
+  }
+
+  .cta-sheen::after {
+    display: none;
+  }
+
+  .motion-lift {
+    transition: none !important;
+  }
+}

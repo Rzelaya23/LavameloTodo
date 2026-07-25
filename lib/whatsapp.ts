@@ -6,3 +6,7 @@ export function whatsappLink(suffix?: string): string {
   const message = suffix ? `${BASE_MESSAGE} - ${suffix}` : BASE_MESSAGE;
   return `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
 }
+
+export function whatsappLinkCustom(message: string): string {
+  return `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+}

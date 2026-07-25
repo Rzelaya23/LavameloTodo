@@ -16,6 +16,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 type Props = {
   label: string;
   packageName?: string;
+  href?: string;
   variant?: "primary" | "outline";
   className?: string;
 };
@@ -23,6 +24,7 @@ type Props = {
 export default function WhatsAppCta({
   label,
   packageName,
+  href,
   variant = "primary",
   className = "",
 }: Props) {
@@ -33,7 +35,7 @@ export default function WhatsAppCta({
 
   return (
     <a
-      href={whatsappLink(packageName)}
+      href={href ?? whatsappLink(packageName)}
       target="_blank"
       rel="noopener noreferrer"
       className={`motion-lift inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-semibold transition-[background-color,border-color,box-shadow,transform] duration-200 ${styles} ${className}`}
